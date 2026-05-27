@@ -1,0 +1,15 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Build
+*.dll
+*.exe
+*.pdb
+
+# OS
+.DS_Store
+Thumbs.db

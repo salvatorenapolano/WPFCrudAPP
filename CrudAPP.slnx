@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CrudAPP.Backend/CrudAPP.Backend.csproj" />
+  <Project Path="CrudAPP.WPF/CrudAPP.WPF.csproj" />
+</Solution>
