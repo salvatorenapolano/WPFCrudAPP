@@ -1,4 +1,5 @@
-﻿using CrudAPP.Backend.Models;
+﻿using CrudAPP.Backend.Data;
+using CrudAPP.Backend.Models;
 using CrudAPP.Backend.Services;
 using System.Text;
 using System.Windows;
@@ -19,7 +20,7 @@ namespace CrudAPP.WPF
     public partial class MainWindow : Window
     {
         // Service backend
-        private UtenteService _utenteService = new();
+        private readonly UtenteService _utenteService = new UtenteService();
 
         //Utente selezionato
         private Utente _utenteSelezionato;
@@ -52,8 +53,8 @@ namespace CrudAPP.WPF
         {
             //Prendi l’elemento selezionato nella tabella e trasformalo in un Utente
             //SelectedItem è di tipo Object
-            //con as Utente facciamo un cast, per convertire l'oggetto in un Utente
-            _utenteSelezionato = dgUtenti.SelectedItem as Utente;
+            //Facciamo un cast, per convertire l'oggetto in un Utente
+            _utenteSelezionato = (Utente)dgUtenti.SelectedItem;
 
             if (_utenteSelezionato != null)
             {
@@ -63,15 +64,23 @@ namespace CrudAPP.WPF
             }
         }
 
+
         //## CRUD BOTTONI ##
         //##
 
         //Bottone Aggiungi
+
         //E' un evento WPF avente come parametri:
         //object sender => è il controllo che ha generato l'evento (in questo caso il Button)
         //RoutedEventArgs e => contiene informazioni sull'evento (click, propagazione etc..)
         public void btnAggiungi_Click(object sender, RoutedEventArgs e)
         {
+            if (string.IsNullOrEmpty(txtNome.Text) || string.IsNullOrEmpty(txtCognome.Text))
+            {
+                MessageBox.Show("Inserisci nome e cognome dell'utente");
+                return;
+            }
+
             Utente nuovoUtente = new Utente
             {
                 Nome = txtNome.Text,
@@ -82,6 +91,9 @@ namespace CrudAPP.WPF
             _utenteService.Add(nuovoUtente);
             CaricaUtenti();
             PulisciCampi();
+
+            lblContatore.Text = $"{Database.Utenti.Count} utenti";
+
         }
 
         //Bottone Modifica
@@ -106,6 +118,8 @@ namespace CrudAPP.WPF
             CaricaUtenti();
 
             PulisciCampi();
+
+            lblContatore.Text = $"{Database.Utenti.Count} utenti";
         }
 
         //Bottone Cancella
@@ -122,11 +136,8 @@ namespace CrudAPP.WPF
             CaricaUtenti();
 
             PulisciCampi();
+
+            lblContatore.Text = $"{Database.Utenti.Count} utenti";
         }
-
-
-
-
-
     }
 }
