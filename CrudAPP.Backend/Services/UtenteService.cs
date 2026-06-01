@@ -6,7 +6,7 @@ using System.Text;
 
 namespace CrudAPP.Backend.Services
 {
-    public class UtenteService
+    public class UtenteService : IUtenteService
     {
         private int _id = 1;
 
@@ -25,9 +25,16 @@ namespace CrudAPP.Backend.Services
         }
 
         //DELETE
-        public void Delete(Utente utente)
+        public void Delete(int id)
         {
-            Database.Utenti.Remove(utente);
+            // Cerchiamo l'utente che ha l'ID passato come parametro
+            var utenteDaEliminare = Database.Utenti.FirstOrDefault(x => x.Id == id);
+
+            // Se lo troviamo, lo rimuoviamo definitivamente dalla lista del Database
+            if (utenteDaEliminare != null)
+            {
+                Database.Utenti.Remove(utenteDaEliminare);
+            }
         }
 
         //UPDATE
